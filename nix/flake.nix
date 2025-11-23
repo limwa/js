@@ -30,6 +30,7 @@
         nx-alias = {pkgs, ...}: pkgs.writeShellApplication {
           name = "nx";
           text = ''
+            cd "$(git rev-parse --show-toplevel)"
             node --run nx -- "$@"
           '';
         };

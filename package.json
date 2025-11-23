@@ -1,33 +1,33 @@
 {
   "name": "@limwa/js",
   "version": "0.0.0",
+  "private": true,
+  "type": "module",
   "license": "MIT",
   "scripts": {
     "nx": "nx"
   },
-  "private": true,
   "engines": {
     "node": ">=20.19.0"
   },
-  "dependencies": {},
   "devDependencies": {
-    "@eslint/js": "^9.8.0",
+    "@eslint/js": "^9.39.1",
     "@nx/eslint": "22.1.1",
     "@nx/eslint-plugin": "22.1.1",
     "@nx/js": "22.1.1",
     "@nx/vitest": "22.1.1",
+    "@swc/core": "~1.15.3",
     "@types/node": "catalog:nodejs20",
-    "@vitest/coverage-v8": "^4.0.0",
-    "eslint": "^9.8.0",
-    "eslint-config-prettier": "^10.0.0",
-    "jsonc-eslint-parser": "^2.1.0",
+    "@vitest/coverage-v8": "^4.0.13",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "jsonc-eslint-parser": "^2.4.1",
     "nx": "22.1.1",
-    "prettier": "^2.6.2",
-    "ts-node": "10.9.1",
+    "prettier": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:",
-    "typescript-eslint": "^8.40.0",
-    "vitest": "^4.0.0"
+    "typescript-eslint": "^8.47.0",
+    "vitest": "^4.0.13"
   },
   "packageManager": "pnpm@10.20.0"
 }
