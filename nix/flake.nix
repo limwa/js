@@ -26,39 +26,63 @@
     } {
       formatter = {pkgs, ...}: pkgs.alejandra;
 
+      packages = utils.lib.invokeAttrs {
+        nx-alias = {pkgs, ...}: pkgs.writeShellApplication {
+          name = "nx";
+          text = ''
+            node --run nx -- "$@"
+          '';
+        };
+      };
+
       devShells = utils.lib.invokeAttrs {
         default = {outputs, ...}: outputs.devShells.nodejs24;
 
         # Node.js v20 development shell
-        nodejs20 = {pkgs, ...}:
+        nodejs20 = {pkgs, outputs, ...}:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v20";
 
             packages = with pkgs; [
               nodejs_20
               corepack_20
+              outputs.packages.nx-alias
             ];
           };
 
         # Node.js v22 development shell
-        nodejs22 = {pkgs, ...}:
+        nodejs22 = {pkgs, outputs, ...}:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v22";
 
             packages = with pkgs; [
               nodejs_22
               corepack_22
+              outputs.packages.nx-alias
             ];
           };
 
         # Node.js v24 development shell
-        nodejs24 = {pkgs, ...}:
+        nodejs24 = {pkgs, outputs, ...}:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v24";
 
             packages = with pkgs; [
               nodejs_24
               corepack_24
+              outputs.packages.nx-alias
+            ];
+          };
+
+        # Node.js v25 development shell
+        nodejs25 = {pkgs, outputs, ...}:
+          pkgs.mkShell {
+            meta.description = "A development shell with Node.js v25";
+
+            packages = with pkgs; [
+              nodejs_25
+              corepack_25
+              outputs.packages.nx-alias
             ];
           };
       };

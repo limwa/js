@@ -5,6 +5,9 @@
   "references": [
     {
       "path": "./packages/effect-run-command"
+    },
+    {
+      "path": "./packages/effect-run-command"
     }
   ]
 }
