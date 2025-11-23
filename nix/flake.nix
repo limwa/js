@@ -27,10 +27,32 @@
       formatter = {pkgs, ...}: pkgs.alejandra;
 
       devShells = utils.lib.invokeAttrs {
-        default = {outputs, ...}: outputs.devShells.nodejs;
+        default = {outputs, ...}: outputs.devShells.nodejs24;
 
-        # Node.js development shell
-        nodejs = {pkgs, ...}:
+        # Node.js v20 development shell
+        nodejs20 = {pkgs, ...}:
+          pkgs.mkShell {
+            meta.description = "A development shell with Node.js v20";
+
+            packages = with pkgs; [
+              nodejs_20
+              corepack_20
+            ];
+          };
+
+        # Node.js v22 development shell
+        nodejs22 = {pkgs, ...}:
+          pkgs.mkShell {
+            meta.description = "A development shell with Node.js v22";
+
+            packages = with pkgs; [
+              nodejs_22
+              corepack_22
+            ];
+          };
+
+        # Node.js v24 development shell
+        nodejs24 = {pkgs, ...}:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v24";
 
