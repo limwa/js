@@ -15,7 +15,18 @@
       "default": "./dist/index.js"
     }
   },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
     "tslib": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform": "catalog:",
+    "effect": "catalog:"
+  },
+  "peerDependencies": {
+    "@effect/platform": "catalog:",
+    "effect": "catalog:"
   }
 }
