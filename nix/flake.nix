@@ -26,14 +26,17 @@
     } {
       formatter = {pkgs, ...}: pkgs.alejandra;
 
-      packages = utils.lib.invokeAttrs {
-        nx-alias = {pkgs, ...}: pkgs.writeShellApplication {
-          name = "nx";
+      packages = let
+        mkAlias = cmd: {pkgs, ...}: pkgs.writeShellApplication {
+          name = cmd;
           text = ''
             cd "$(git rev-parse --show-toplevel)"
-            node --run nx -- "$@"
+            node --run "${cmd}" -- "$@"
           '';
         };
+      in utils.lib.invokeAttrs {
+        nx-alias = mkAlias "nx";
+        nx-cloud-alias = mkAlias "nx-cloud";
       };
 
       devShells = utils.lib.invokeAttrs {
@@ -48,6 +51,7 @@
               nodejs_20
               corepack_20
               outputs.packages.nx-alias
+              outputs.packages.nx-cloud-alias
             ];
           };
 
@@ -60,6 +64,7 @@
               nodejs_22
               corepack_22
               outputs.packages.nx-alias
+              outputs.packages.nx-cloud-alias
             ];
           };
 
@@ -72,6 +77,7 @@
               nodejs_24
               corepack_24
               outputs.packages.nx-alias
+              outputs.packages.nx-cloud-alias
             ];
           };
 
@@ -84,6 +90,7 @@
               nodejs_25
               corepack_25
               outputs.packages.nx-alias
+              outputs.packages.nx-cloud-alias
             ];
           };
       };
