@@ -9,7 +9,7 @@ import {
   Fiber,
 } from 'effect';
 
-export const assets = {
+const assets = {
   // The sequence "ABCDE"
   makeAsciiStream: () => Stream.make(new Uint8Array([65, 66, 67, 68, 69])),
   // The sequence "ABCDEF", but split into three chunks
@@ -86,7 +86,7 @@ const encodings = {
   utf8: 'utf-8',
 };
 
-describe('Sink/decodeText', () => {
+describe('decodeText', () => {
   it('should decode an ASCII stream with a single chunk', () => {
     const stream = assets.makeAsciiStream();
     const sink = SinkToolkit.decodeText(encodings.ascii);
