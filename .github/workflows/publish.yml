@@ -3,7 +3,8 @@ name: Publish
 on:
   push:
     tags:
-      - '*@v*.*.*'
+      - '@limwa/effect-toolkit@v*.*.*'
+      - '@limwa/effect-platform-toolkit@v*.*.*'
 
 jobs:
   test:

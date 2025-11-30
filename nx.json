@@ -24,7 +24,10 @@
       "conventionalCommits": true,
       "deleteVersionPlans": true
     },
-    "versionPlans": true
+    "versionPlans": true,
+    "releaseTag": {
+      "pattern": "{projectName}/v{version}"
+    }
   },
   "plugins": [
     {
