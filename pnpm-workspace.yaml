@@ -1,36 +1,36 @@
 packages:
-  - packages/*
+  - 'packages/*'
 
-catalogMode: prefer
+catalogMode: 'prefer'
 
 catalogs:
   default:
-    '@effect/platform': ^0.93.3
-    '@eslint/js': 9.39.1
-    '@nx/eslint': 22.1.1
-    '@nx/eslint-plugin': 22.1.1
-    '@nx/js': 22.1.1
-    '@nx/vitest': 22.1.1
-    '@swc/core': ~1.15.3
-    '@vitest/coverage-v8': ^4.0.13
-    effect: 3.19.6
-    eslint: ^9.39.1
-    eslint-config-prettier: ^10.1.8
-    jsonc-eslint-parser: ^2.4.1
-    nx: 22.1.1
-    prettier: ^3.6.2
-    tslib: ^2.8.1
-    typescript: ~5.9.3
-    typescript-eslint: ^8.47.0
-    vitest: ^4.0.13
+    '@effect/platform': '^0.93.3'
+    '@eslint/js': '9.39.1'
+    '@nx/eslint': '22.1.3'
+    '@nx/eslint-plugin': '22.1.3'
+    '@nx/js': '22.1.3'
+    '@nx/vitest': '22.1.3'
+    '@swc/core': '~1.15.3'
+    '@vitest/coverage-v8': '^4.0.13'
+    effect: '3.19.6'
+    eslint: '^9.39.1'
+    eslint-config-prettier: '^10.1.8'
+    jsonc-eslint-parser: '^2.4.1'
+    nx: '22.1.3'
+    prettier: '^3.6.2'
+    tslib: '^2.8.1'
+    typescript: '~5.9.3'
+    typescript-eslint: '^8.47.0'
+    vitest: '^4.0.13'
   nodejs20:
-    '@types/node': ^20.19.25
+    '@types/node': '^20.19.25'
 
 cleanupUnusedCatalogs: true
 
 onlyBuiltDependencies:
   - '@swc/core'
-  - esbuild
-  - msgpackr-extract
-  - nx
-  - unrs-resolver
+  - 'esbuild'
+  - 'msgpackr-extract'
+  - 'nx'
+  - 'unrs-resolver'
