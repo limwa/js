@@ -3,7 +3,6 @@ name: Publish
 on:
   push:
     tags:
-      - '@limwa/effect-platform-toolkit@v*.*.*'
       - '@limwa/effect-toolkit@v*.*.*'
 
 jobs:
