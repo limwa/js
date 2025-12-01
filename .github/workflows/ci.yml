@@ -18,8 +18,7 @@ jobs:
   check:
     name: Check
     runs-on: ubuntu-latest
-
-    environment: ${{ github.ref == 'refs/head/main' && 'nx-protected' || null }}
+    environment: ${{ github.ref == 'refs/heads/main' && 'nx-protected' || null }}
 
     steps:
       - uses: actions/checkout@v6
@@ -27,8 +26,7 @@ jobs:
           filter: tree:0
           fetch-depth: 0
 
-      - name: Derive appropriate SHAs for base and head for `nx affected` commands
-        uses: nrwl/nx-set-shas@v4
+      - uses: nrwl/nx-set-shas@v4
 
       # This enables task distribution via Nx Cloud
       # Run this command as early as possible, before dependencies are installed
