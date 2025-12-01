@@ -2,6 +2,16 @@
   "name": "@limwa/effect-toolkit",
   "version": "0.1.0",
   "type": "module",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!*.spec.ts",
+    "!*.tsbuildinfo"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -22,8 +32,5 @@
   },
   "peerDependencies": {
     "effect": "catalog:"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
