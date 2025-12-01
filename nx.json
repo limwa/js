@@ -26,7 +26,7 @@
     },
     "versionPlans": true,
     "releaseTag": {
-      "pattern": "{projectName}/v{version}"
+      "pattern": "{projectName}@v{version}"
     }
   },
   "plugins": [
