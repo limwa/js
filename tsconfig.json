@@ -5,9 +5,6 @@
   "references": [
     {
       "path": "./packages/effect-toolkit"
-    },
-    {
-      "path": "./packages/effect-platform-toolkit"
     }
   ]
 }
