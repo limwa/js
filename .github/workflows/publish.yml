@@ -39,6 +39,8 @@ jobs:
       - name: Print Environment Info
         run: pnpm nx report
 
+      - run: pnpm nx run-many -t lint test build typecheck
+
       - name: Publish packages
         run: pnpm nx release publish
         env:
