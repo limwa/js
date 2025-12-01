@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import * as SinkToolkit from './Sink.js';
+import * as SinkToolkit from './SinkToolkit.js';
 import {
   Effect,
   Schedule,

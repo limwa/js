@@ -1,1 +1,1 @@
-export * as Sink from './Sink.js';
+export * as SinkToolkit from './SinkToolkit.js';
