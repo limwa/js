@@ -1,8 +1,8 @@
 {
-  "name": "@limwa/effect-run-command",
+  "name": "@limwa/effect-toolkit",
   "version": "0.0.1",
+  "private": true,
   "type": "module",
-  "license": "MIT",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,18 +15,13 @@
       "default": "./dist/index.js"
     }
   },
-  "engines": {
-    "node": ">=20.19.0"
-  },
   "dependencies": {
-    "tslib": "catalog:"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@effect/platform": "catalog:",
     "effect": "catalog:"
   },
   "peerDependencies": {
-    "@effect/platform": "catalog:",
     "effect": "catalog:"
   }
 }

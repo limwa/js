@@ -3,14 +3,14 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/packages/effect-run-command',
+  cacheDir: '../../node_modules/.vite/packages/effect-toolkit',
   plugins: [],
   // Uncomment this if you are using workers.
   // worker: {
   //  plugins: [],
   // },
   test: {
-    name: '@limwa/effect-run-command',
+    name: '@limwa/effect-toolkit',
     watch: false,
     globals: false,
     environment: 'node',
