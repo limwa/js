@@ -1,5 +1,5 @@
 {
-  "name": "@limwa/effect-toolkit",
+  "name": "@limwa/effect-bits",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
@@ -9,7 +9,6 @@
   "files": [
     "dist",
     "src",
-    "!*.spec.ts",
     "!*.tsbuildinfo"
   ],
   "main": "./dist/index.js",
@@ -22,6 +21,12 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./Sink": {
+      "@limwa/js": "./src/Sink.ts",
+      "types": "./dist/Sink.d.ts",
+      "import": "./dist/Sink.js",
+      "default": "./dist/Sink.js"
     }
   },
   "dependencies": {

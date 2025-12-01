@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import * as SinkToolkit from './SinkToolkit.js';
+import * as SinkBits from '../src/Sink.js';
 import {
   Effect,
   Schedule,
@@ -89,7 +89,7 @@ const encodings = {
 describe('decodeText', () => {
   it('should decode an ASCII stream with a single chunk', () => {
     const stream = assets.makeAsciiStream();
-    const sink = SinkToolkit.decodeText(encodings.ascii);
+    const sink = SinkBits.decodeText(encodings.ascii);
 
     const text = Effect.runSync(Stream.run(stream, sink));
 
@@ -98,7 +98,7 @@ describe('decodeText', () => {
 
   it('should decode an ASCII stream with multiple chunks', () => {
     const stream = assets.makeMultiAsciiStream();
-    const sink = SinkToolkit.decodeText(encodings.ascii);
+    const sink = SinkBits.decodeText(encodings.ascii);
 
     const text = Effect.runSync(Stream.run(stream, sink));
 
@@ -107,7 +107,7 @@ describe('decodeText', () => {
 
   it('should decode an UTF-8 stream with a single chunk', () => {
     const stream = assets.makeUtf8Stream();
-    const sink = SinkToolkit.decodeText(encodings.utf8);
+    const sink = SinkBits.decodeText(encodings.utf8);
 
     const text = Effect.runSync(Stream.run(stream, sink));
 
@@ -116,7 +116,7 @@ describe('decodeText', () => {
 
   it('should decode an UTF-8 stream with multiple chunks', () => {
     const stream = assets.makeMultiUtf8Stream();
-    const sink = SinkToolkit.decodeText(encodings.utf8);
+    const sink = SinkBits.decodeText(encodings.utf8);
 
     const text = Effect.runSync(Stream.run(stream, sink));
 
@@ -125,7 +125,7 @@ describe('decodeText', () => {
 
   it('should decode an UTF-8 stream with bytes split across chunks', () => {
     const stream = assets.makeSplitUtf8Stream();
-    const sink = SinkToolkit.decodeText(encodings.utf8);
+    const sink = SinkBits.decodeText(encodings.utf8);
 
     const text = Effect.runSync(Stream.run(stream, sink));
 
@@ -133,7 +133,7 @@ describe('decodeText', () => {
   });
 
   it('should decode multiple ASCII streams in sequence', () => {
-    const sink = SinkToolkit.decodeText(encodings.ascii);
+    const sink = SinkBits.decodeText(encodings.ascii);
 
     const stream1 = assets.makeAsciiStream();
     const text1 = Effect.runSync(Stream.run(stream1, sink));
@@ -150,7 +150,7 @@ describe('decodeText', () => {
   });
 
   it('should decode multiple UTF-8 streams in sequence', () => {
-    const sink = SinkToolkit.decodeText(encodings.utf8);
+    const sink = SinkBits.decodeText(encodings.utf8);
 
     const stream1 = assets.makeUtf8Stream();
     const text1 = Effect.runSync(Stream.run(stream1, sink));
@@ -167,7 +167,7 @@ describe('decodeText', () => {
   });
 
   it('should decode multiple ASCII streams concurrently', async () => {
-    const sink = SinkToolkit.decodeText(encodings.ascii);
+    const sink = SinkBits.decodeText(encodings.ascii);
 
     const { stream1, stream2, stream3 } = assets.makeInterleavedAsciiStreams();
 
@@ -198,7 +198,7 @@ describe('decodeText', () => {
   });
 
   it('should decode multiple UTF-8 streams concurrently', async () => {
-    const sink = SinkToolkit.decodeText(encodings.utf8);
+    const sink = SinkBits.decodeText(encodings.utf8);
     const { stream1, stream2, stream3 } = assets.makeInterleavedUtf8Streams();
 
     const [text1, text2, text3] = await Effect.runPromise(

@@ -127,7 +127,7 @@ importers:
         specifier: 'catalog:'
         version: 4.0.13(@types/node@20.19.25)(yaml@2.8.1)
 
-  packages/effect-toolkit:
+  packages/effect-bits:
     dependencies:
       tslib:
         specifier: ^2.3.0

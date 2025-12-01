@@ -26,32 +26,32 @@ pnpm install
 
 ## Packages
 
-### [@limwa/effect-toolkit](./packages/effect-toolkit)
+### [@limwa/effect-bits](./packages/effect-bits)
 
-[![npm version](https://img.shields.io/npm/v/@limwa/effect-toolkit.svg)](https://www.npmjs.com/package/@limwa/effect-toolkit)
+[![npm version](https://img.shields.io/npm/v/@limwa/effect-bits.svg)](https://www.npmjs.com/package/@limwa/effect-bits)
 
 A utility library for working with [Effect](https://effect.website/), the powerful TypeScript library for building robust and type-safe applications. Provides enhanced Sink utilities for stream processing.
 
 **Features:**
 
-- `SinkToolkit.collectBytes` - Collect byte streams into a single `Uint8Array`
-- `SinkToolkit.decodeText` - Decode byte streams into text with proper handling of multi-byte characters across chunk boundaries
+- `SinkBits.collectBytes` - Collect byte streams into a single `Uint8Array`
+- `SinkBits.decodeText` - Decode byte streams into text with proper handling of multi-byte characters across chunk boundaries
 
 **Installation:**
 
 ```bash
-npm install @limwa/effect-toolkit
+npm install @limwa/effect-bits
 # or
-yarn add @limwa/effect-toolkit
+yarn add @limwa/effect-bits
 # or
-pnpm add @limwa/effect-toolkit
+pnpm add @limwa/effect-bits
 ```
 
 **Quick Example:**
 
 ```typescript
 import { Effect, Stream } from 'effect';
-import { SinkToolkit } from '@limwa/effect-toolkit';
+import { SinkBits } from '@limwa/effect-bits';
 
 const stream = Stream.make(
   new Uint8Array([72, 101, 108, 108, 111]),
@@ -59,7 +59,7 @@ const stream = Stream.make(
 );
 
 const text = stream.pipe(
-  Stream.run(SinkToolkit.decodeText('utf-8')),
+  Stream.run(SinkBits.decodeText('utf-8')),
   Effect.runSync,
 );
 
@@ -84,19 +84,19 @@ This monorepo uses Nx for task orchestration and caching. Each package in `packa
 pnpm nx show projects
 
 # Build a specific package
-pnpm nx build @limwa/effect-toolkit
+pnpm nx build @limwa/effect-bits
 
 # Run tests for a specific package
-pnpm nx test @limwa/effect-toolkit
+pnpm nx test @limwa/effect-bits
 
 # Run tests for all packages
 pnpm nx run-many -t test
 
 # Lint a specific package
-pnpm nx lint @limwa/effect-toolkit
+pnpm nx lint @limwa/effect-bits
 
 # Type check a specific package
-pnpm nx typecheck @limwa/effect-toolkit
+pnpm nx typecheck @limwa/effect-bits
 ```
 
 ### Building
@@ -105,7 +105,7 @@ Build individual packages or the entire workspace:
 
 ```bash
 # Build a specific package
-pnpm nx build @limwa/effect-toolkit
+pnpm nx build @limwa/effect-bits
 
 # Build all packages
 pnpm nx run-many -t build
@@ -117,13 +117,13 @@ Run tests using Vitest:
 
 ```bash
 # Test a specific package
-pnpm nx test @limwa/effect-toolkit
+pnpm nx test @limwa/effect-bits
 
 # Test all packages
 pnpm nx run-many -t test
 
 # Test with coverage
-pnpm nx test @limwa/effect-toolkit --coverage
+pnpm nx test @limwa/effect-bits --coverage
 ```
 
 ### Linting
@@ -132,7 +132,7 @@ Lint the codebase using ESLint:
 
 ```bash
 # Lint a specific package
-pnpm nx lint @limwa/effect-toolkit
+pnpm nx lint @limwa/effect-bits
 
 # Lint all packages
 pnpm nx run-many -t lint
