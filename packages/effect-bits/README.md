@@ -4,21 +4,14 @@ This is a library composed of utilities for working with [effect](https://github
 
 ## Installation
 
-### NPM
-
 ```bash
+# npm
 npm install @limwa/effect-bits
-```
 
-### Yarn
-
-```bash
+# yarn
 yarn add @limwa/effect-bits
-```
 
-### pnpm
-
-```bash
+# pnpm
 pnpm add @limwa/effect-bits
 ```
 

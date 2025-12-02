@@ -1,5 +1,5 @@
 {
-  "name": "@limwa/effect-bits",
+  "name": "@limwa/effect-bits-ci-test",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
