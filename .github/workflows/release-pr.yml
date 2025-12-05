@@ -7,8 +7,17 @@ on:
       - reopened
       - synchronize
       - auto_merge_enabled
-    branches:
-      - main
+      - assigned
+      - auto_merge_disabled
+      - closed
+      - converted_to_draft
+      - edited
+      - labeled
+      - locked
+      - ready_for_review
+      - unlabeled
+      - unlocked
+      - unassigned
 
 jobs:
   skip-checks:
