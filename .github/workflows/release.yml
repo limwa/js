@@ -49,6 +49,7 @@ jobs:
         id: changesets
         uses: changesets/action@v1
         with:
+          setupGitUser: false
           version: pnpm run version
           publish: ./.github/scripts/publish.sh
           title: 'release: version packages'
