@@ -17,7 +17,9 @@ jobs:
     environment: npm
 
     permissions:
-      contents: read
+      contents: write # to create release (changesets/action)
+      issues: write # to post issue comments (changesets/action)
+      pull-requests: write # to create pull request (changesets/action)
       id-token: write # needed for provenance data generation
 
     steps:
@@ -46,3 +48,4 @@ jobs:
           publish: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
