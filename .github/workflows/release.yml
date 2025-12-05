@@ -36,6 +36,7 @@ jobs:
         with:
           node-version: 20
           cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
 
       - run: pnpm install
 
@@ -49,7 +50,7 @@ jobs:
         uses: changesets/action@v1
         with:
           version: pnpm run version
-          publish: ./.github/scripts/publish.sh
+          publish: ./.github/scripts/publish.sh ${{ secrets.GITHUB_TOKEN }}
           title: 'release: version packages'
           commit: 'release: version packages'
         env:
