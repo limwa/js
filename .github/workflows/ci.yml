@@ -33,6 +33,8 @@ jobs:
           filter: tree:0
           fetch-depth: 0
 
+      - run: echo ${{ github.head_ref }}
+      
       - uses: nrwl/nx-set-shas@v4
 
       # This enables task distribution via Nx Cloud
