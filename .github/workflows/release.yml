@@ -28,8 +28,6 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v6
 
-      - run: touch "$HOME/.npmrc"
-
       - uses: pnpm/action-setup@v4
 
       # Cache node_modules
@@ -51,7 +49,7 @@ jobs:
         uses: changesets/action@v1
         with:
           version: pnpm run version
-          publish: pnpm publish -r
+          publish: rm "$HOME/.npmrc" && pnpm publish -r
           title: 'release: version packages'
           commit: 'release: version packages'
         env:
