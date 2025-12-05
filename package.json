@@ -6,12 +6,16 @@
   "license": "MIT",
   "scripts": {
     "nx": "nx",
-    "nx-cloud": "nx-cloud"
+    "nx-cloud": "nx-cloud",
+    "build": "nx run-many -t build",
+    "version": "changeset version && pnpm install --no-frozen-lockfile"
   },
   "engines": {
     "node": ">=20.19.0"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "catalog:",
+    "@changesets/cli": "catalog:",
     "@eslint/js": "catalog:",
     "@nx/eslint": "catalog:",
     "@nx/eslint-plugin": "catalog:",
@@ -33,6 +37,5 @@
     "vite": "^7.0.0",
     "vitest": "catalog:"
   },
-  "packageManager": "pnpm@10.20.0",
-  "dependencies": {}
+  "packageManager": "pnpm@10.20.0"
 }

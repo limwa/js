@@ -1,6 +1,6 @@
 {
   "name": "@limwa/effect-bits",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "type": "module",
   "sideEffects": false,
   "publishConfig": {
@@ -9,7 +9,7 @@
   "files": [
     "dist",
     "src",
-    "!*.tsbuildinfo"
+    "!**/*.tsbuildinfo"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
