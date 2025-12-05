@@ -28,6 +28,8 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v6
 
+      - run: touch "$HOME/.npmrc"
+
       - uses: pnpm/action-setup@v4
 
       # Cache node_modules
