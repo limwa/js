@@ -1,22 +1,14 @@
 name: Release PR
 
 on:
-  pull_request:
-    types:
-      - opened
-      - reopened
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   skip-checks:
     name: Skip checks
     runs-on: ubuntu-latest
-
-    if: ${{ github.event.pull_request.head.ref == 'refs/heads/changeset-release/main' }}
-
     steps:
-      - run: echo "Skipping CI checks for this PR" && exit 0
+      - run: exit 0
 
   check:
     name: Check
