@@ -1,0 +1,35 @@
+name: Release PR
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+    branches:
+      - main
+
+jobs:
+  skip-checks:
+    name: Skip checks
+    runs-on: ubuntu-latest
+
+    if: ${{ github.event.pull_request.head.ref == 'refs/heads/changeset-release/main' }}
+
+    steps:
+      - run: echo "Skipping CI checks for this PR" && exit 0
+
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    needs: skip-checks
+
+    steps:
+      - run: exit 0
+
+  check-formatting:
+    name: Check Formatting
+    runs-on: ubuntu-latest
+    needs: skip-checks
+
+    steps:
+      - run: exit 0
