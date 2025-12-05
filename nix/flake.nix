@@ -27,23 +27,29 @@
       formatter = {pkgs, ...}: pkgs.alejandra;
 
       packages = let
-        mkAlias = cmd: {pkgs, ...}: pkgs.writeShellApplication {
-          name = cmd;
-          text = ''
-            cd "$(git rev-parse --show-toplevel)"
-            node --run "${cmd}" -- "$@"
-          '';
+        mkAlias = cmd: {pkgs, ...}:
+          pkgs.writeShellApplication {
+            name = cmd;
+            text = ''
+              cd "$(git rev-parse --show-toplevel)"
+              node --run "${cmd}" -- "$@"
+            '';
+          };
+      in
+        utils.lib.invokeAttrs {
+          nx-alias = mkAlias "nx";
+          nx-cloud-alias = mkAlias "nx-cloud";
         };
-      in utils.lib.invokeAttrs {
-        nx-alias = mkAlias "nx";
-        nx-cloud-alias = mkAlias "nx-cloud";
-      };
 
       devShells = utils.lib.invokeAttrs {
         default = {outputs, ...}: outputs.devShells.nodejs24;
 
         # Node.js v20 development shell
-        nodejs20 = {pkgs, outputs, ...}:
+        nodejs20 = {
+          pkgs,
+          outputs,
+          ...
+        }:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v20";
 
@@ -56,7 +62,11 @@
           };
 
         # Node.js v22 development shell
-        nodejs22 = {pkgs, outputs, ...}:
+        nodejs22 = {
+          pkgs,
+          outputs,
+          ...
+        }:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v22";
 
@@ -69,7 +79,11 @@
           };
 
         # Node.js v24 development shell
-        nodejs24 = {pkgs, outputs, ...}:
+        nodejs24 = {
+          pkgs,
+          outputs,
+          ...
+        }:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v24";
 
@@ -82,7 +96,11 @@
           };
 
         # Node.js v25 development shell
-        nodejs25 = {pkgs, outputs, ...}:
+        nodejs25 = {
+          pkgs,
+          outputs,
+          ...
+        }:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v25";
 
@@ -93,6 +111,16 @@
               outputs.packages.nx-cloud-alias
             ];
           };
+
+        # Nix LSP environment
+        nix = {pkgs, ...}: pkgs.mkShellNoCC {
+          meta.description = "Nix LSP environment";
+
+          packages = with pkgs; [
+            nixd
+            nil
+          ];
+        };
       };
     };
 }
