@@ -9,7 +9,7 @@
   "files": [
     "dist",
     "src",
-    "!*.tsbuildinfo"
+    "!**/*.tsbuildinfo"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
