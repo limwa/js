@@ -49,7 +49,7 @@ jobs:
         uses: changesets/action@v1
         with:
           version: pnpm run version
-          publish: bash -c 'rm "$HOME/.npmrc" && pnpm publish -r'
+          publish: ./.github/scripts/publish.sh
           title: 'release: version packages'
           commit: 'release: version packages'
         env:
