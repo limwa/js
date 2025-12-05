@@ -51,9 +51,10 @@ jobs:
         with:
           setupGitUser: false
           version: pnpm run version
-          publish: ./.github/scripts/publish.sh
+          publish: pnpm publish -r
           title: 'release: version packages'
           commit: 'release: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ''
           NPM_CONFIG_PROVENANCE: false
