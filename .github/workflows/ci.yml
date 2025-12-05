@@ -14,6 +14,7 @@ permissions:
   pull-requests: read
 
 env:
+  NX_NO_CLOUD: true
   NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
 
 jobs:
