@@ -11,25 +11,6 @@
     ],
     "sharedGlobals": ["{workspaceRoot}/.github/workflows/ci.yml"]
   },
-  "release": {
-    "projects": ["packages/*"],
-    "projectsRelationship": "independent",
-    "changelog": {
-      "automaticFromRef": true,
-      "projectChangelogs": {
-        "createRelease": "github",
-        "file": false
-      }
-    },
-    "version": {
-      "conventionalCommits": true,
-      "deleteVersionPlans": true
-    },
-    "versionPlans": true,
-    "releaseTag": {
-      "pattern": "{projectName}@v{version}"
-    }
-  },
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
