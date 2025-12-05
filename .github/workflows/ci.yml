@@ -20,7 +20,12 @@ jobs:
   check:
     name: Check
     runs-on: ubuntu-latest
+
+    # Only use the protected NX Cloud environment if the commit is in the main branch
     environment: ${{ github.repository == 'limwa/js' && github.ref == 'refs/heads/main' && 'nx-protected' || null }}
+
+    # Skip CI if the commit is in the changeset release branch
+    if: ${{ github.head_ref != 'refs/heads/changeset-release/main' }}
 
     steps:
       - uses: actions/checkout@v6
@@ -59,6 +64,9 @@ jobs:
   check-formatting:
     name: Check Formatting
     runs-on: ubuntu-latest
+
+    # Skip CI if the commit is in the changeset release branch
+    if: ${{ github.head_ref != 'refs/heads/changeset-release/main' }}
 
     steps:
       - uses: actions/checkout@v6
