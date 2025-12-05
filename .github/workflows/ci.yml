@@ -20,7 +20,7 @@ jobs:
   check:
     name: Check
     runs-on: ubuntu-latest
-    environment: ${{ github.ref == 'refs/heads/main' && 'nx-protected' || null }}
+    environment: ${{ github.repository == 'limwa/js' && github.ref == 'refs/heads/main' && 'nx-protected' || null }}
 
     steps:
       - uses: actions/checkout@v6

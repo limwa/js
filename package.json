@@ -7,7 +7,7 @@
   "scripts": {
     "nx": "nx",
     "nx-cloud": "nx-cloud",
-    "release": "nx run-many -t build && changeset publish"
+    "changeset:release": "nx run-many -t build && changeset publish"
   },
   "engines": {
     "node": ">=20.19.0"
