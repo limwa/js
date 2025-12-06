@@ -1,6 +1,6 @@
 {
-  "name": "@limwa/effect-bits-ci-test",
-  "version": "0.1.1",
+  "name": "@limwa/effect-bits-ci-test2",
+  "version": "0.0.0",
   "type": "module",
   "sideEffects": false,
   "publishConfig": {
