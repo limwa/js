@@ -1,9 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
@@ -14,19 +11,37 @@ permissions:
   pull-requests: read
 
 env:
-  NX_NO_CLOUD: true
+  NX_NO_CLOUD: ${{ vars.NX_NO_CLOUD }}
   NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
 
 jobs:
+  collect-event-information:
+    name: Collect event information
+    runs-on: ubuntu-latest
+
+    # We don't want to execute actions on forks, by default
+    if: github.repository_owner == 'limwa'
+
+    outputs:
+      skipped: ${{ steps.skip-changeset.outputs.skipped }}
+
+    steps:
+      # If the PR is from the changeset action, then we don't want to trigger checks
+      - id: skip-changeset
+        if: github.event.pull_request && github.event.pull_request.head.label == 'changeset-release/main'
+        run: echo "::set-output skipped::true"
+
+  trigger-checks:
+    name: Trigger checks
+    runs-on: ubuntu-latest
+    needs: collect-event-information
+
+    if: ${{ needs.collect-event-information.outputs.skipped != 'true' }}
+
   check:
     name: Check
     runs-on: ubuntu-latest
-
-    # Only use the protected NX Cloud environment if the commit is in the main branch
-    environment: ${{ github.repository == 'limwa/js' && github.ref == 'refs/heads/main' && 'nx-protected' || null }}
-
-    # Skip CI if the commit is in the changeset release branch
-    if: ${{ github.head_ref != 'changeset-release/main' }}
+    needs: trigger-checks
 
     steps:
       - uses: actions/checkout@v6
@@ -65,9 +80,7 @@ jobs:
   check-formatting:
     name: Check Formatting
     runs-on: ubuntu-latest
-
-    # Skip CI if the commit is in the changeset release branch
-    if: ${{ github.head_ref != 'changeset-release/main' }}
+    needs: trigger-checks
 
     steps:
       - uses: actions/checkout@v6
