@@ -38,6 +38,9 @@ jobs:
 
     if: ${{ needs.collect-event-information.outputs.skipped != 'true' }}
 
+    steps:
+      - run: exit 0
+
   check:
     name: Check
     runs-on: ubuntu-latest
