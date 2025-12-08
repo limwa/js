@@ -52,7 +52,8 @@
         }:
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v20";
-
+            
+            env.NX_NO_CLOUD = "true";
             packages = with pkgs; [
               nodejs_20
               corepack_20
@@ -70,6 +71,7 @@
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v22";
 
+            env.NX_NO_CLOUD = "true";
             packages = with pkgs; [
               nodejs_22
               corepack_22
@@ -87,6 +89,7 @@
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v24";
 
+            env.NX_NO_CLOUD = "true";
             packages = with pkgs; [
               nodejs_24
               corepack_24
@@ -104,6 +107,7 @@
           pkgs.mkShell {
             meta.description = "A development shell with Node.js v25";
 
+            env.NX_NO_CLOUD = "true";
             packages = with pkgs; [
               nodejs_25
               corepack_25
@@ -111,16 +115,6 @@
               outputs.packages.nx-cloud-alias
             ];
           };
-
-        # Nix LSP environment
-        nix = {pkgs, ...}: pkgs.mkShellNoCC {
-          meta.description = "Nix LSP environment";
-
-          packages = with pkgs; [
-            nixd
-            nil
-          ];
-        };
       };
     };
 }
