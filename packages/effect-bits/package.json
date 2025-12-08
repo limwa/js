@@ -27,6 +27,12 @@
       "types": "./dist/Sink.d.ts",
       "import": "./dist/Sink.js",
       "default": "./dist/Sink.js"
+    },
+    "./Stream": {
+      "@limwa/js": "./src/Stream.ts",
+      "types": "./dist/Stream.d.ts",
+      "import": "./dist/Stream.js",
+      "default": "./dist/Stream.js"
     }
   },
   "dependencies": {
