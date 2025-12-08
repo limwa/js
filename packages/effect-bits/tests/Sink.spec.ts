@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, should } from 'vitest';
 import * as SinkBits from '../src/Sink.js';
 import {
   Effect,
@@ -85,6 +85,12 @@ const encodings = {
   ascii: 'ascii',
   utf8: 'utf-8',
 };
+
+describe('exports', () => {
+  it('should have an export in the package manifest', () => {
+    should().not.throw(() => import.meta.resolve('@limwa/effect-bits/Sink'));
+  });
+});
 
 describe('decodeText', () => {
   it('should decode an ASCII stream with a single chunk', () => {
